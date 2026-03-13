@@ -24,9 +24,11 @@ public class ProductoService {
     }
 
     public Producto obtenerPorId(Long id) {
-        return productos.stream()
-                .filter(p -> p.getId().equals(id))
-                .findFirst()
-                .orElse(null);
+        for (Producto p : productos) {
+            if (p.getId() == id) {
+                return p;
+            }
+        }
+        return null;
     }
 }
